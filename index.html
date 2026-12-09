@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BEAUTY BOOK | Luxury Beauty & Wellness</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Georgia, serif;
+    background: #f8f5ef;
+    color: #42352b;
+}
+
+header {
+    background: #fffdf8;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 12px #00000010;
+}
+
+.logo {
+    font-size: 27px;
+    letter-spacing: 4px;
+    color: #b08d57;
+    font-weight: bold;
+}
+
+nav a {
+    text-decoration: none;
+    color: #42352b;
+    margin-left: 22px;
+    font-size: 13px;
+    letter-spacing: 1px;
+}
+
+nav a:hover {
+    color: #b08d57;
+}
+
+.hero {
+    min-height: 580px;
+    display: flex;
+    align-items: center;
+    padding: 80px 10%;
+    background:
+    linear-gradient(#30251b66,#30251b66),
+    url('https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1600&q=85');
+    background-size: cover;
+    background-position: center;
+    color: white;
+}
+
+.hero-content {
+    max-width: 600px;
+}
+
+.hero h1 {
+    font-size: 65px;
+    letter-spacing: 5px;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 18px;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+.btn {
+    display: inline-block;
+    background: #b08d57;
+    color: white;
+    padding: 15px 30px;
+    text-decoration: none;
+    letter-spacing: 2px;
+    border: none;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background: #8e7043;
+}
+
+section {
+    padding: 80px 8%;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-title h2 {
+    font-size: 36px;
+    color: #a7834e;
+    margin-bottom: 12px;
+}
+
+.section-title p {
+    color: #88796b;
+    font-family: Arial, sans-serif;
+}
+
+.about {
+    text-align: center;
+    max-width: 850px;
+    margin: auto;
+    line-height: 2;
+    font-size: 17px;
+}
+
+.services-grid,
+.packages-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+}
+
+.card {
+    background: white;
+    padding: 30px 22px;
+    text-align: center;
+    border: 1px solid #e7dcc9;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 10px 25px #00000012;
+}
+
+.card h3 {
+    font-size: 21px;
+    margin: 15px 0;
+    color: #80633e;
+}
+
+.card p {
+    font-family: Arial, sans-serif;
+    color: #88796b;
+    line-height: 1.7;
+    font-size: 14px;
+}
+
+.price {
+    color: #b08d57;
+    font-size: 23px;
+    margin-top: 18px;
+    font-weight: bold;
+}
+
+.packages {
+    background: #eee7da;
+}
+
+.package-card {
+    background: #fffdf8;
+    padding: 40px 25px;
+    text-align: center;
+    border: 1px solid #c9ad7d;
+}
+
+.package-card h3 {
+    color: #a7834e;
+    font-size: 24px;
+    margin-bottom: 15px;
+}
+
+.package-card p {
+    line-height: 2;
+    font-family: Arial, sans-serif;
+}
+
+.booking {
+    background: #fffdf8;
+}
+
+.booking-form {
+    max-width: 750px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.booking-form input,
+.booking-form select,
+.booking-form textarea {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #d8c9b1;
+    background: #fdfbf7;
+    font-size: 14px;
+}
+
+.booking-form textarea {
+    grid-column: span 2;
+    min-height: 100px;
+}
+
+.booking-form button {
+    grid-column: span 2;
+    width: 100%;
+}
+
+.contact {
+    text-align: center;
+    line-height: 2.2;
+}
+
+footer {
+    background: #42352b;
+    color: white;
+    text-align: center;
+    padding: 30px;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+}
+
+@media(max-width: 700px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav a {
+        margin: 5px;
+        font-size: 11px;
+    }
+
+    .hero h1 {
+        font-size: 42px;
+    }
+
+    .booking-form {
+        grid-template-columns: 1fr;
+    }
+
+    .booking-form textarea,
+    .booking-form button {
+        grid-column: span 1;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">BEAUTY BOOK</div>
+    <nav>
+        <a href="#home">HOME</a>
+        <a href="#about">ABOUT</a>
+        <a href="#services">SERVICES</a>
+        <a href="#packages">PACKAGES</a>
+        <a href="#booking">BOOKING</a>
+        <a href="#contact">CONTACT</a>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+    <div class="hero-content">
+        <h1>BEAUTY BOOK</h1>
+        <p>Where Beauty Meets Elegance.</p>
+        <p>Experience the ultimate luxury beauty and wellness services designed to make you feel confident, beautiful, and extraordinary.</p>
+        <a href="#booking" class="btn">BOOK AN APPOINTMENT</a>
+    </div>
+</section>
+
+<section id="about">
+    <div class="section-title">
+        <h2>About Us</h2>
+        <p>Discover the Art of Luxury Beauty</p>
+    </div>
+
+    <div class="about">
+        BEAUTY BOOK is a premium beauty and wellness destination
+        dedicated to providing exceptional experiences.
+        We combine professional expertise, luxurious treatments,
+        and personalized care to bring out your natural beauty.
+        <br><br>
+        Our mission is to make every visit a memorable experience
+        through elegance, comfort, and outstanding service.
+    </div>
+</section>
+
+<section id="services">
+    <div class="section-title">
+        <h2>Our Premium Services</h2>
+        <p>Luxury Treatments. Exceptional Results.</p>
+    </div>
+
+    <div class="services-grid">
+
+        <div class="card">
+            <h3>Luxury Hair Styling</h3>
+            <p>Professional hair styling for an elegant look.</p>
+            <div class="price">฿2,500</div>
+        </div>
+
+        <div class="card">
+            <h3>Premium Manicure</h3>
+            <p>Exclusive nail care with premium products.</p>
+            <div class="price">฿1,500</div>
+        </div>
+
+        <div class="card">
+            <h3>Luxury Pedicure</h3>
+            <p>Relaxing foot care and luxury treatment.</p>
+            <div class="price">฿1,800</div>
+        </div>
+
+        <div class="card">
+            <h3>Eyelash Extensions</h3>
+            <p>Beautiful lashes for a glamorous appearance.</p>
+            <div class="price">฿3,500</div>
+        </div>
+
+        <div class="card">
+            <h3>Diamond Facial Treatment</h3>
+            <p>Premium facial care for radiant-looking skin.</p>
+            <div class="price">฿4,500</div>
+        </div>
+
+        <div class="card">
+            <h3>Royal Body Spa</h3>
+            <p>A relaxing luxury spa experience.</p>
+            <div class="price">฿5,900</div>
+        </div>
+
+        <div class="card">
+            <h3>Hair Coloring & Treatment</h3>
+            <p>Professional coloring and nourishing hair care.</p>
+            <div class="price">฿6,500</div>
+        </div>
+
+        <div class="card">
+            <h3>Full Body Luxury Massage</h3>
+            <p>Complete relaxation with premium massage.</p>
+            <div class="price">฿7,500</div>
+        </div>
+
+    </div>
+</section>
+
+<section class="packages" id="packages">
+    <div class="section-title">
+        <h2>Exclusive VIP Packages</h2>
+        <p>Experience Beauty Beyond Expectations</p>
+    </div>
+
+    <div class="packages-grid">
+
+        <div class="package-card">
+            <h3>Princess Package</h3>
+            <p>Luxury Hair Styling</p>
+            <p>Premium Manicure</p>
+            <p>Facial Treatment</p>
+            <div class="price">฿9,900</div>
+        </div>
+
+        <div class="package-card">
+            <h3>Diamond Package</h3>
+            <p>Hair Styling & Coloring</p>
+            <p>Diamond Facial Treatment</p>
+            <p>Luxury Spa</p>
+            <div class="price">฿15,900</div>
+        </div>
+
+        <div class="package-card">
+            <h3>Royal Experience</h3>
+            <p>Full Beauty Transformation</p>
+            <p>Premium Hair & Nail Services</p>
+            <p>Luxury Body Spa</p>
+            <div class="price">฿25,900</div>
+        </div>
+
+    </div>
+</section>
+
+<section class="booking" id="booking">
+    <div class="section-title">
+        <h2>Book Your Appointment</h2>
+        <p>Your Luxury Beauty Experience Starts Here</p>
+    </div>
+
+    <form class="booking-form" id="bookingForm">
+
+        <input type="text" placeholder="Full Name" required>
+
+        <input type="tel" placeholder="Phone Number" required>
+
+        <input type="email" placeholder="Email Address" required>
+
+        <select id="service" required>
+            <option value="">Select a Service</option>
+            <option value="2500">Luxury Hair Styling - ฿2,500</option>
+            <option value="1500">Premium Manicure - ฿1,500</option>
+            <option value="1800">Luxury Pedicure - ฿1,800</option>
+            <option value="3500">Eyelash Extensions - ฿3,500</option>
+            <option value="4500">Diamond Facial - ฿4,500</option>
+            <option value="5900">Royal Body Spa - ฿5,900</option>
+            <option value="6500">Hair Coloring - ฿6,500</option>
+            <option value="7500">Luxury Massage - ฿7,500</option>
+            <option value="9900">Princess Package - ฿9,900</option>
+            <option value="15900">Diamond Package - ฿15,900</option>
+            <option value="25900">Royal Experience - ฿25,900</option>
+        </select>
+
+        <input type="date" id="date" required>
+
+        <select required>
+            <option value="">Select a Time</option>
+            <option>10:00 AM</option>
+            <option>11:00 AM</option>
+            <option>12:00 PM</option>
+            <option>01:00 PM</option>
+            <option>02:00 PM</option>
+            <option>03:00 PM</option>
+            <option>04:00 PM</option>
+            <option>05:00 PM</option>
+        </select>
+
+        <textarea placeholder="Special Requests (Optional)"></textarea>
+
+        <div style="grid-column:span 2;text-align:center;">
+            <strong>Estimated Total: </strong>
+            <span id="total" class="price">฿0</span>
+        </div>
+
+        <button type="submit" class="btn">CONFIRM BOOKING</button>
+
+    </form>
+</section>
+
+<section id="contact">
+    <div class="section-title">
+        <h2>Contact Us</h2>
+        <p>We Are Here to Make You Feel Beautiful</p>
+    </div>
+
+    <div class="contact">
+        <p>Address: Bangkok, Thailand</p>
+        <p>Phone: +66 2 123 4567</p>
+        <p>Email: hello@beautybook.com</p>
+        <p>Opening Hours: Monday - Sunday</p>
+        <p>10:00 AM - 08:00 PM</p>
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 BEAUTY BOOK. All Rights Reserved.</p>
+    <p>Where Beauty Meets Elegance.</p>
+</footer>
+
+<script>
+const service = document.getElementById("service");
+const total = document.getElementById("total");
+const form = document.getElementById("bookingForm");
+const date = document.getElementById("date");
+
+date.min = new Date().toISOString().split("T")[0];
+
+service.addEventListener("change", function() {
+    const price = Number(service.value);
+    total.textContent = "฿" + price.toLocaleString("en-US");
+});
+
+form.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    alert(
+        "Thank you for choosing BEAUTY BOOK!\n\n" +
+        "Your booking request has been received.\n" +
+        "Our team will contact you soon to confirm your appointment."
+    );
+
+    form.reset();
+    total.textContent = "฿0";
+});
+</script>
+
+</body>
+</html>
